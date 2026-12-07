@@ -4,267 +4,1229 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Group 9 – Abstract Algebra and Software Applications</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#eef0ff;--mute:#a9b0d6;--v:#8b5cf6;--c:#22d3ee;--a:#fbbf24;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:linear-gradient(125deg,#0b1026,#1b1147,#0e3a4f,#2a1048);background-size:300% 300%;animation:bg 20s ease infinite;overflow:hidden}
-@keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-#app{height:100%;display:flex;flex-direction:column}
-.stage{flex:1;position:relative;min-height:0}
-.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:24px clamp(14px,5vw,60px) 40px;opacity:0;visibility:hidden;transform:translateY(28px);transition:opacity .6s,transform .6s,visibility .6s}
-.slide.on{opacity:1;visibility:visible;transform:none}
-.wrap{max-width:960px;margin:0 auto;min-width:0}
-h1{font-size:clamp(1.9rem,5vw,3.2rem);font-weight:700;line-height:1.15;background:linear-gradient(90deg,var(--c),var(--v),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:clamp(1.4rem,3.4vw,2rem);font-weight:600;margin-bottom:14px;line-height:1.25}
-.tag{display:inline-block;font-size:.75rem;padding:3px 12px;border-radius:99px;border:1px solid var(--line);color:var(--c);margin-bottom:12px}
-.sub{color:var(--mute);font-weight:300;margin:8px 0 18px}
-.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.person{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.person b{font-size:1.15rem;display:block;margin-bottom:6px}
-.person p{color:var(--mute);font-size:.92rem;line-height:1.6}
-.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:start}
-@media(max-width:760px){.cols{grid-template-columns:1fr}}
-.pt{background:var(--card);border-left:3px solid var(--v);border-radius:12px;padding:12px 15px;margin:10px 0;font-size:.95rem;line-height:1.55}
-.pt b{color:var(--c)}
-.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden;transition:border-color .35s,background .35s}
-.acc.open{border-color:var(--c);background:rgba(255,255,255,.1)}
-.acc-h{all:unset;display:block;width:100%;box-sizing:border-box;padding:12px 15px;cursor:pointer;font-size:.95rem;line-height:1.5}
-.acc-h b{color:var(--c)}
-.acc-h::after{content:"+ " attr(data-more);display:block;margin-top:3px;font-size:.72rem;color:var(--mute)}
-.acc.open .acc-h::after{content:"− " attr(data-less);color:var(--a)}
-.acc-h:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
-.acc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
-.acc.open .acc-b{grid-template-rows:1fr}
-.acc-b>div{overflow:hidden;min-height:0}
-.in{padding:0 15px 14px;font-size:.92rem;line-height:1.6;overflow-wrap:anywhere}
-.in p{margin:6px 0}
-.c{display:block;font-family:'Courier New',monospace;font-size:.85rem;line-height:1.55;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:8px 0;white-space:pre;overflow-x:auto;color:#c4f1f9}
-.m{font-family:'Times New Roman',serif;font-style:italic;color:var(--a)}
-.rv{opacity:0}
-.on .rv{animation:up .55s forwards;animation-delay:calc(var(--i)*.15s + .15s)}
-@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.cvbox{text-align:center}
-canvas{width:100%;max-width:360px;aspect-ratio:1;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:50%}
-.cap{color:var(--mute);font-size:.82rem;margin-top:8px}
-.bil{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:760px){.bil{grid-template-columns:1fr}}
-.bil>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.bil h3{font-size:.95rem;color:var(--c);margin-bottom:8px}
-.bil p{font-size:.92rem;line-height:1.6;margin-top:6px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;perspective:1200px}
-.card{height:260px;position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1);cursor:pointer;outline-offset:4px}
-.card.flip{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:18px;border:1px solid var(--line);overflow:auto;font-size:.92rem;line-height:1.55;display:flex;flex-direction:column;justify-content:center}
-.front{background:linear-gradient(145deg,rgba(139,92,246,.35),rgba(34,211,238,.18))}
-.back{background:linear-gradient(145deg,rgba(251,191,36,.22),rgba(139,92,246,.3));transform:rotateY(180deg)}
-.face small{color:var(--c);margin-bottom:8px;font-weight:600}
-.hint{margin-top:auto;padding-top:8px;color:var(--mute);font-size:.72rem}
-nav{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 16px;flex-wrap:wrap}
-button.nv{font:600 .9rem 'Poppins',sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:10px 22px;cursor:pointer;transition:background .2s}
-button.nv:hover:not(:disabled){background:rgba(139,92,246,.45)}
-button.nv:disabled{opacity:.35;cursor:default}
-button:focus-visible,.card:focus-visible{outline:2px solid var(--c)}
-.dots{display:flex;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:var(--line);transition:.3s}.dot.on{background:var(--c);transform:scale(1.35)}
+ 
+/* =====================================================================
+   BASE — design fourni (identité visuelle imposée, conservée telle quelle)
+   ===================================================================== */
+:root {
+  --bg: #07111f;
+  --panel: #10233b;
+  --panel-light: #153354;
+  --text: #edf5ff;
+  --muted: #9eb2c9;
+  --cyan: #38d8d1;
+  --blue: #6ea8fe;
+  --orange: #ffb86b;
+  --border: rgba(255, 255, 255, 0.12);
+  --shadow: 0 20px 55px rgba(0, 0, 0, 0.28);
+}
+ 
+* {
+  box-sizing: border-box;
+}
+ 
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+}
+ 
+body {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(56, 216, 209, 0.12), transparent 30%),
+    radial-gradient(circle at 85% 80%, rgba(110, 168, 254, 0.12), transparent 32%);
+}
+ 
+/* Layout */
+ 
+.deck {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr 60px;
+}
+ 
+.slides {
+  min-height: 0;
+}
+ 
+.slide {
+  display: none;
+  height: calc(100vh - 60px);
+  padding: clamp(30px, 6vw, 80px) clamp(22px, 8vw, 125px);
+  overflow-y: auto;
+}
+ 
+.slide.active {
+  display: block;
+  animation: slideIn 0.3s ease;
+}
+ 
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+ 
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+ 
+/* Typography */
+ 
+.eyebrow {
+  margin-bottom: 16px;
+  color: var(--cyan);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+ 
+h1 {
+  max-width: 950px;
+  margin: 0 0 24px;
+  font-size: clamp(2.6rem, 7vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+ 
+h2 {
+  margin: 0 0 18px;
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+ 
+h3 {
+  margin: 0 0 8px;
+}
+ 
+p,
+li {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.5;
+}
+ 
+.lead {
+  max-width: 800px;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+}
+ 
+.accent {
+  color: var(--cyan);
+}
+ 
+.orange {
+  color: var(--orange);
+}
+ 
+/* Cards */
+ 
+.grid {
+  display: grid;
+  gap: 15px;
+}
+ 
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+ 
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+ 
+.card {
+  padding: 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(21, 51, 84, 0.95),
+    rgba(16, 35, 59, 0.95)
+  );
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+ 
+.card p {
+  margin: 6px 0;
+  font-size: 1rem;
+}
+ 
+.number {
+  color: var(--cyan);
+  font-size: 2rem;
+  font-weight: 800;
+}
+ 
+/* Tags */
+ 
+.tag {
+  display: inline-block;
+  margin: 4px;
+  padding: 7px 11px;
+  color: var(--cyan);
+  border: 1px solid rgba(56, 216, 209, 0.35);
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+ 
+/* Flow diagrams */
+ 
+.flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin: 25px 0;
+}
+ 
+.node {
+  min-width: 125px;
+  padding: 14px 17px;
+  background: var(--panel-light);
+  border: 1px solid rgba(110, 168, 254, 0.4);
+  border-radius: 11px;
+  text-align: center;
+}
+ 
+.arrow {
+  color: var(--cyan);
+  font-size: 1.4rem;
+}
+ 
+/* Code */
+ 
+pre {
+  overflow: auto;
+  padding: 17px;
+  color: #d7e8ff;
+  background: #06101d;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+ 
+code {
+  font-family: "Cascadia Code", Consolas, monospace;
+}
+ 
+.kw {
+  color: #ff9f7a;
+}
+ 
+.name {
+  color: #83d6ff;
+}
+ 
+.str {
+  color: #b7ef9b;
+}
+ 
+.comment {
+  color: #7189a3;
+}
+ 
+/* Tables */
+ 
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+ 
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+ 
+th {
+  color: var(--cyan);
+  background: rgba(56, 216, 209, 0.07);
+}
+ 
+td {
+  color: var(--muted);
+}
+ 
+/* Metrics */
+ 
+.metric {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+ 
+.metric strong {
+  color: var(--text);
+}
+ 
+/* Quote */
+ 
+.quote {
+  max-width: 850px;
+  padding: 10px 18px;
+  color: var(--text);
+  border-left: 4px solid var(--orange);
+  font-size: 1.3rem;
+}
+ 
+/* Interactive tabs */
+ 
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0;
+}
+ 
+button {
+  padding: 9px 12px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+  font: inherit;
+  transition: 0.2s ease;
+}
+ 
+button:hover,
+button.active {
+  color: var(--cyan);
+  background: rgba(56, 216, 209, 0.1);
+  border-color: var(--cyan);
+}
+ 
+.concept {
+  display: none;
+  min-height: 180px;
+}
+ 
+.concept.active {
+  display: block;
+  animation: slideIn 0.2s ease;
+}
+ 
+/* Footer navigation */
+ 
+.footer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 60px;
+  padding: 0 24px;
+  background: rgba(7, 17, 31, 0.9);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+ 
+.footer button {
+  padding: 7px 11px;
+}
+ 
+.progress {
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  background: #21344d;
+  border-radius: 9px;
+}
+ 
+.progress-bar {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--cyan);
+  transition: width 0.3s ease;
+}
+ 
+.counter {
+  min-width: 45px;
+  color: var(--muted);
+  text-align: right;
+}
+ 
+/* Responsive */
+ 
+@media (max-width: 750px) {
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+ 
+  .slide {
+    padding: 30px 20px;
+  }
+ 
+  .node {
+    min-width: 105px;
+    padding: 10px;
+  }
+}
+ 
+/* =====================================================================
+   EXTENSIONS — composants interactifs, terminal Kali simulé, navigation
+   (mêmes variables et même identité visuelle que la base ci-dessus)
+   ===================================================================== */
+ 
+:root {
+  --green: #4ade80;
+  --red: #ff6b6b;
+  --mono: "Cascadia Code", "Fira Code", Consolas, "DejaVu Sans Mono", monospace;
+}
+ 
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.annot .ln:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+ 
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+ 
+.slide > * {
+  max-width: 1240px;
+}
+ 
+.slide h2 {
+  font-size: clamp(1.7rem, 3.1vw, 2.8rem);
+  letter-spacing: -0.04em;
+}
+ 
+.slide h3 {
+  font-size: 1.05rem;
+}
+ 
+.small {
+  font-size: 0.9rem !important;
+}
+ 
+.mono {
+  font-family: var(--mono);
+}
+ 
+.mt {
+  margin-top: 18px;
+}
+ 
+.mt-s {
+  margin-top: 10px;
+}
+ 
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+ 
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+ 
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+ 
+.split.even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+ 
+.card h3 {
+  color: var(--text);
+}
+ 
+.card.tight {
+  padding: 14px 16px;
+}
+ 
+.card ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+ 
+.card li {
+  font-size: 0.98rem;
+  margin: 3px 0;
+}
+ 
+.slide li {
+  margin: 4px 0;
+}
+ 
+.slide strong {
+  color: var(--text);
+}
+ 
+.slide code.inline,
+.inline {
+  padding: 1px 6px;
+  color: var(--cyan);
+  background: rgba(56, 216, 209, 0.08);
+  border: 1px solid rgba(56, 216, 209, 0.2);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 0.88em;
+}
+ 
+.kbd {
+  display: inline-block;
+  padding: 1px 7px;
+  color: var(--text);
+  background: #0b1a2d;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+ 
+/* ---------- Badges / alertes ---------- */
+ 
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+ 
+.badge.open { color: var(--green); border-color: rgba(74, 222, 128, 0.45); background: rgba(74, 222, 128, 0.08); }
+.badge.closed { color: var(--red); border-color: rgba(255, 107, 107, 0.45); background: rgba(255, 107, 107, 0.08); }
+.badge.filtered { color: var(--orange); border-color: rgba(255, 184, 107, 0.5); background: rgba(255, 184, 107, 0.08); }
+.badge.info { color: var(--blue); border-color: rgba(110, 168, 254, 0.45); background: rgba(110, 168, 254, 0.08); }
+.badge.sim { color: var(--orange); border-color: rgba(255, 184, 107, 0.5); }
+ 
+.callout {
+  padding: 12px 16px;
+  color: var(--text);
+  background: rgba(255, 184, 107, 0.07);
+  border: 1px solid rgba(255, 184, 107, 0.28);
+  border-left: 4px solid var(--orange);
+  border-radius: 10px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+ 
+.callout.info {
+  background: rgba(110, 168, 254, 0.07);
+  border-color: rgba(110, 168, 254, 0.28);
+  border-left-color: var(--blue);
+}
+ 
+.callout.ok {
+  background: rgba(56, 216, 209, 0.07);
+  border-color: rgba(56, 216, 209, 0.28);
+  border-left-color: var(--cyan);
+}
+ 
+.callout strong {
+  color: var(--orange);
+}
+ 
+.callout.info strong { color: var(--blue); }
+.callout.ok strong { color: var(--cyan); }
+ 
+/* ---------- Bloc de commande : Copier / Essayer ---------- */
+ 
+.cmd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  padding: 8px 8px 8px 14px;
+  background: #06101d;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+ 
+.cmd code {
+  flex: 1 1 220px;
+  min-width: 0;
+  color: #d7e8ff;
+  font-size: 0.93rem;
+  word-break: break-all;
+}
+ 
+.cmd code::before {
+  content: "$ ";
+  color: var(--cyan);
+}
+ 
+.cmd button {
+  padding: 6px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+ 
+.cmd .btn-try {
+  color: var(--cyan);
+  border-color: rgba(56, 216, 209, 0.5);
+  background: rgba(56, 216, 209, 0.08);
+}
+ 
+.cmd .btn-copy.done {
+  color: var(--green);
+  border-color: var(--green);
+}
+ 
+.cmd.compact {
+  margin: 6px 0;
+}
+ 
+.dots{display:inline-flex;gap:6px}.dots i{display:block;width:11px;height:11px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+/* ---------- Navigation : pied de page, menu, notes ---------- */
+ 
+.footer .crumb {
+  display: none;
+  min-width: 0;
+  max-width: 22ch;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+ 
+.footer .fbtn {
+  white-space: nowrap;
+  font-size: 0.85rem;
+}
+ 
+@media (min-width: 1000px) {
+  .footer .crumb { display: block; }
+}
+ 
+.footer .fbtn.on {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+ 
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(3, 8, 16, 0.8);
+  backdrop-filter: blur(6px);
+}
+ 
+.overlay.open {
+  display: flex;
+}
+ 
+.menu-panel {
+  width: min(1020px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 24px;
+  background: linear-gradient(145deg, rgba(21, 51, 84, 0.98), rgba(16, 35, 59, 0.98));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+ 
+.menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+ 
+.menu-head h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+ 
+.menu-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+ 
+.menu-group h4 {
+  margin: 0 0 6px;
+  color: var(--cyan);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+ 
+.menu-item {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin: 3px 0;
+  padding: 7px 10px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+ 
+.menu-item .n {
+  min-width: 1.7em;
+  color: var(--cyan);
+  font-weight: 800;
+}
+ 
+.menu-item.current {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  background: rgba(56, 216, 209, 0.1);
+}
+ 
+.menu-keys {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+ 
+.notes-panel {
+  position: fixed;
+  left: 18px;
+  bottom: 72px;
+  z-index: 25;
+  display: none;
+  width: min(470px, calc(100vw - 36px));
+  padding: 14px 16px;
+  background: rgba(16, 35, 59, 0.97);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+ 
+.notes-panel.open {
+  display: block;
+}
+ 
+.notes-panel h4 {
+  margin: 0 0 6px;
+  color: var(--orange);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+ 
+.notes-panel p {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+ 
+.toast {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  z-index: 70;
+  padding: 9px 16px;
+  color: var(--text);
+  background: var(--panel-light);
+  border: 1px solid var(--cyan);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  font-size: 0.9rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: 0.25s ease;
+}
+ 
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+ 
+/* ---------- Couverture ---------- */
+ 
+.cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 34px;
+  align-items: center;
+  min-height: 100%;
+}
+ 
+.cover h1 {
+  font-size: clamp(2.4rem, 5.4vw, 5rem);
+}
+ 
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 18px 0 22px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+ 
+.cover-meta b {
+  color: var(--text);
+}
+ 
+.mock {
+  padding: 0;
+  overflow: hidden;
+}
+ 
+.mock pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+}
+ 
+.mock .bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: linear-gradient(#161d2a, #0d121b);
+  border-bottom: 1px solid var(--border);
+  color: #c3d0e0;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+}
+ 
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  vertical-align: text-bottom;
+  background: var(--cyan);
+  animation: blink 1s steps(2) infinite;
+}
+ 
+@keyframes blink {
+  50% { opacity: 0; }
+}
+ 
+/* ---------- Sommaire ---------- */
+ 
+.toc {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+ 
+.toc-card {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  text-align: left;
+  background: linear-gradient(145deg, rgba(21, 51, 84, 0.95), rgba(16, 35, 59, 0.95));
+  border-radius: 16px;
+}
+ 
+.toc-card .number {
+  display: block;
+  font-size: 1.5rem;
+}
+ 
+.toc-card strong {
+  display: block;
+  margin: 4px 0;
+  color: var(--text);
+  font-size: 1.02rem;
+}
+ 
+.toc-card span.s {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+ 
+.toc-card:hover strong {
+  color: var(--cyan);
+}
+ 
+/* ---------- Responsive ---------- */
+ 
+@media (max-width: 1050px) {
+  .toc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qlist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+ 
+@media (max-width: 900px) {
+  .split,
+  .split.even,
+  .cover,
+  .workshop,
+  .findings,
+  .state-layout {
+    grid-template-columns: 1fr;
+  }
+ 
+  .term-dock {
+    right: 8px;
+    left: 8px;
+    width: auto;
+  }
+ 
+  .footer .fbtn .lbl {
+    display: none;
+  }
+}
+ 
+@media (max-width: 750px) {
+  .toc,
+  .grid-4,
+  .qlist {
+    grid-template-columns: 1fr;
+  }
+ 
+  .hostgrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+ 
+  .footer {
+    gap: 8px;
+    padding: 0 12px;
+  }
+ 
+  .door {
+    width: 78px;
+  }
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+ 
+ 
+ 
+.cover{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.person{display:flex;gap:14px;align-items:flex-start}.person h3{margin:0 0 6px;font-size:1.05rem}.person p{margin:8px 0 0;font-size:.92rem}
+.avatar{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:var(--cyan);background:rgba(56,216,209,.1);border:1px solid rgba(56,216,209,.4);font-weight:800;letter-spacing:.04em}
+.u{color:var(--green);font-weight:700}.p{color:var(--blue);font-weight:700}.t-dim{color:#7f90a8}.st-open{color:var(--green);font-weight:700}
+.toc{grid-template-columns:repeat(3,minmax(0,1fr))}.toc-card .number{margin-bottom:6px}.toc-card strong{font-size:1rem;line-height:1.35}
+@media(max-width:900px){.toc{grid-template-columns:minmax(0,1fr)}.cols,.split{grid-template-columns:minmax(0,1fr)}}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}.cols>*{min-width:0}
+.pt{margin:10px 0;padding:14px 18px;color:var(--muted);background:rgba(56,216,209,.06);border:1px solid rgba(56,216,209,.25);border-left:4px solid var(--cyan);border-radius:12px;font-size:1rem;line-height:1.55}.pt b{color:var(--cyan)}
+.acc{margin:12px 0;overflow:hidden;background:linear-gradient(145deg,rgba(21,51,84,.95),rgba(16,35,59,.95));border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);transition:border-color .3s}
+.acc.open{border-color:var(--cyan)}
+.acc-h{all:unset;display:block;box-sizing:border-box;width:100%;padding:14px 18px;color:var(--text);cursor:pointer;font-size:1rem;line-height:1.5}.acc-h b{color:var(--cyan)}
+.acc-h::after{content:"+ " attr(data-more);display:block;margin-top:3px;color:var(--muted);font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.acc.open .acc-h::after{content:"− " attr(data-less);color:var(--orange)}
+.acc-h:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.acc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}.acc.open .acc-b{grid-template-rows:1fr}.acc-b>div{overflow:hidden;min-height:0}
+.in{padding:0 18px 16px;font-size:.95rem;line-height:1.6;overflow-wrap:anywhere}.in p{margin:6px 0;font-size:.95rem}.in .pt{margin:14px 0 6px}
+pre.c,.slide code.c{display:block;margin:8px 0;padding:11px 14px;overflow-x:auto;color:#d7e8ff;background:#06101d;border:1px solid var(--border);border-radius:12px;font-family:var(--mono);font-size:.84rem;line-height:1.55;white-space:pre}
+.m{color:var(--orange);font-family:Georgia,"Times New Roman",serif;font-style:italic}
+.rv{opacity:0}.active .rv{animation:slideIn .5s forwards;animation-delay:calc(var(--i,0)*.12s + .1s)}
+.cvbox{text-align:center}canvas{width:100%;max-width:360px;aspect-ratio:1;background:rgba(6,16,29,.6);border:1px solid var(--border);border-radius:50%}
+.cap{margin-top:8px;color:var(--muted);font-size:.85rem}
+.panel{margin-top:14px;padding:20px;background:linear-gradient(145deg,rgba(21,51,84,.95),rgba(16,35,59,.95));border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
+.panel .row{margin-bottom:12px;color:var(--muted)}.panel label{font-size:.9rem}
+input.n{width:66px;padding:8px;color:#fff;background:#06101d;border:1px solid var(--border);border-radius:9px;font:inherit;font-family:var(--mono);text-align:center}
+.btn{color:var(--cyan);background:rgba(56,216,209,.1);border-color:var(--cyan);font-weight:700}
+.res{min-height:3em;font-size:1rem;line-height:1.6}.ok{color:var(--green)}.bad{color:var(--red)}
+.slide .lead{margin:0 0 16px}
+.card table{font-size:.92rem}.card td strong{color:var(--text)}
+.number+b{color:var(--text)}.grid-3>.card{color:var(--muted);line-height:1.55;font-size:.98rem}
+.card .badge{margin-bottom:10px}.grid-2>.card p{font-size:.95rem;margin:8px 0}
+.mock pre{padding:16px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+ 
+ 
+/* Challenge slide (AhaSlides, large) */
+.slide.big{padding:clamp(12px,2vw,24px) clamp(12px,3vw,40px)}
+.slide.big.active{display:flex;flex-direction:column}
+.slide.big > *{max-width:none}
+.slide.big h2{margin-bottom:10px}
+.slide.big .aha{flex:1;min-height:480px;width:100%;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
-<div id="app">
-<div class="stage">
-
-<!-- 1. WELCOME -->
-<section class="slide on" data-id="welcome" data-prev="Previous" data-next="Next"><div class="wrap">
-<span class="tag">Group 9</span>
-<h1>Abstract Algebra and Software Applications</h1>
-<p class="sub">Irreducible polynomials and primitive elements, implemented in Python.</p>
-<div class="people">
-<div class="person"><b>Nehari Yahia</b><p class="m" style="font-size:.8rem">English</p><p>Irreducibility of polynomials over ℤ[x] and ℤ<sub>p</sub>[x].</p></div>
-<div class="person"><b>Chaib Mohamed Abdelbasset</b><p class="m" style="font-size:.8rem">Français</p><p>Éléments primitifs de 𝔽<sub>q</sub>*.</p></div>
-</div></div></section>
-
-<!-- 2. NEHARI A -->
-<section class="slide" data-id="nehari1" data-prev="Previous" data-next="Next"><div class="wrap">
-<span class="tag">Nehari Yahia · English</span>
+<div class="deck">
+<main class="slides" id="slides">
+<section class="slide active" data-id="welcome" data-title="Welcome" data-section="Introduction" data-prev="Previous" data-next="Next">
+<div class="cover"><div>
+<div class="eyebrow">Group 9 · Abstract Algebra</div>
+<h1>Abstract Algebra <span class="accent">and Software Applications</span></h1>
+<p class="lead">Irreducible polynomials and primitive elements, implemented in Python.</p>
+<div class="grid grid-2 mt">
+<div class="card person"><span class="avatar">NY</span><div><h3>Nehari Yahia</h3><span class="badge info">English</span><p>Irreducibility of polynomials over ℤ[x] and ℤ<sub>p</sub>[x].</p></div></div>
+<div class="card person"><span class="avatar">CM</span><div><h3>Chaib Mohamed Abdelbasset</h3><span class="badge info">Français</span><p>Éléments primitifs de 𝔽<sub>q</sub>*.</p></div></div>
+</div>
+<div class="mt"><span class="tag">Gauss</span><span class="tag">Eisenstein</span><span class="tag">Rabin</span><span class="tag">𝔽<sub>p</sub></span><span class="tag">Primitive elements</span><span class="tag">SymPy</span></div>
+</div>
+<div class="card mock" aria-label="Python session preview"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>python3 — group9_project.py</span></div>
+<pre><span class="p">&gt;&gt;&gt;</span> rabin_test(x**2 + 1, 3)
+<span class="st-open">True</span>   <span class="t-dim"># x² + 1 is irreducible over 𝔽₃</span>
+<span class="p">&gt;&gt;&gt;</span> find_primitive_elements(7)
+<span class="st-open">[3, 5]</span> <span class="t-dim"># φ(6) = 2 generators of 𝔽₇*</span>
+<span class="p">&gt;&gt;&gt;</span> <span class="cursor"></span></pre></div>
+</div></section>
+<section class="slide" data-id="agenda" data-title="Agenda" data-section="Introduction" data-prev="Previous" data-next="Next"><div class="eyebrow">Agenda · Outline</div><h2>What we will <span class="accent">cover</span></h2><div class="toc mt"><button class="toc-card" data-go="2"><span class="number">01</span><strong>Irreducible Polynomials &amp; Gauss’s Lemma</strong></button><button class="toc-card" data-go="2"><span class="number">02</span><strong>Eisenstein’s Irreducibility Criterion (over ℚ[x] and ℤ[x])</strong></button><button class="toc-card" data-go="3"><span class="number">03</span><strong>Rabin’s Irreducibility Test over Finite Fields (𝔽ₚ)</strong></button><button class="toc-card" data-go="5"><span class="number">04</span><strong>Primitive Elements &amp; Finding Generators in Multiplicative Groups</strong></button><button class="toc-card" data-go="7"><span class="number">05</span><strong>From Theory to Python (Implementation &amp; Speed Comparison)</strong></button><button class="toc-card" data-go="9"><span class="number">06</span><strong>Key Takeaways &amp; Summary</strong></button></div></section>
+<section class="slide" data-id="nehari1" data-title="Irreducibility" data-section="Nehari Yahia" data-prev="Previous" data-next="Next">
+<div class="eyebrow">Nehari Yahia · English</div>
 <h2>Irreducibility</h2>
 <div class="pt rv" style="--i:0"><b>Definition.</b> A polynomial f of degree ≥ 1 is <i>irreducible</i> if it cannot be written as a product of two polynomials of smaller degree.</div>
-
+ 
 <div class="acc rv" style="--i:1"><button class="acc-h" data-more="Show example" data-less="Hide"><b>Gauss’s Lemma</b> – one example</button>
 <div class="acc-b"><div><div class="in">
 <p>The <i>content</i> of a polynomial is the gcd of its coefficients. If the content is 1, the polynomial is <i>primitive</i>. For a primitive polynomial, irreducible over ℤ means irreducible over ℚ.</p>
-<code class="c">6x² + 5x + 1 = (2x + 1)(3x + 1)
+<pre class="c">6x² + 5x + 1 = (2x + 1)(3x + 1)
 content = gcd(6, 5, 1) = 1  → primitive
-It factors over ℤ, so it is reducible over ℚ too.</code>
+It factors over ℤ, so it is reducible over ℚ too.</pre>
 </div></div></div></div>
-
+ 
 <div class="acc rv" style="--i:2"><button class="acc-h" data-more="Show verification" data-less="Hide"><b>Eisenstein’s Criterion</b> – f(x) = x⁵ + 2x + 2, p = 2</button>
 <div class="acc-b"><div><div class="in">
 <p>If a prime p satisfies (1) p ∤ leading coefficient, (2) p divides all other coefficients, and (3) p² ∤ constant term, then f is irreducible.</p>
-<code class="c">(1)  2 ∤ 1                 ✓
+<pre class="c">(1)  2 ∤ 1                 ✓
 (2)  2 | 0, 0, 0, 2, 2     ✓
 (3)  4 ∤ 2                 ✓
-⇒ f is irreducible</code>
+⇒ f is irreducible</pre>
 </div></div></div></div>
-</div></section>
-
-<!-- 3. NEHARI B -->
-<section class="slide" data-id="nehari2" data-prev="Previous" data-next="Next"><div class="wrap">
-<span class="tag">Nehari Yahia · English</span>
+</section>
+<section class="slide" data-id="nehari2" data-title="Rabin’s Test over 𝔽p" data-section="Nehari Yahia" data-prev="Previous" data-next="Next">
+<div class="eyebrow">Nehari Yahia · English</div>
 <h2>Rabin’s Test over 𝔽<sub>p</sub></h2>
 <div class="pt rv" style="--i:0"><b>Conditions.</b> A polynomial f of degree n over 𝔽<sub>p</sub> is irreducible if and only if:<br>
 (1) x<sup>pⁿ</sup> ≡ x (mod f), and<br>
 (2) gcd(x<sup>p<sup>n/q</sup></sup> − x, f) = 1 for every prime q dividing n.</div>
-
+ 
 <div class="acc rv" style="--i:1"><button class="acc-h" data-more="Show example" data-less="Hide"><b>Example</b> – x² + 1 over 𝔽₃</button>
 <div class="acc-b"><div><div class="in">
-<code class="c">n = 2, the only prime q | n is q = 2
-(1) x⁹ ≡ x (mod f)           ✓   since x² ≡ −1
-(2) x³ − x ≡ x (mod f)
-    gcd(x, x² + 1) = 1       ✓
-⇒ x² + 1 is irreducible over 𝔽₃</code>
+<div class="pt"><b>Step 0 — Define every variable</b></div>
+<p><b>f(x) = x² + 1</b>: the polynomial we want to test.</p>
+<p><b>p = 3</b>: the prime that defines the field 𝔽₃ = {0, 1, 2}. All coefficients are reduced modulo 3.</p>
+<p><b>n = 2</b>: the degree of f(x), the highest power of x.</p>
+<p><b>q = 2</b>: the only prime divisor of n = 2, since 2 | 2.</p>
+<p><b>Reduction rule (mod f):</b> working modulo f means x² + 1 ≡ 0, so <span class="m">x² ≡ −1</span>. In 𝔽₃, −1 = 2, so x² ≡ 2.</p>
+ 
+<div class="pt"><b>Goal — two conditions to verify</b></div>
+<pre class="c">(1)  x^(pⁿ) ≡ x                    (mod f)
+(2)  gcd(x^(p^(n/q)) − x, f) = 1     for every prime q | n</pre>
+<p>Condition (1) forces every irreducible factor of f to have degree dividing n. Condition (2) rules out a factor whose degree divides n/q. Here n/q = 1, so it rules out linear factors.</p>
+ 
+<div class="pt"><b>Step 1 — Check condition (1): x^(pⁿ) ≡ x (mod f)</b></div>
+<p>Exponent: pⁿ = 3² = 9, so we need x⁹ modulo f.</p>
+<pre class="c">x²  ≡ −1                 (rule from Step 0)
+x⁴  = (x²)²  ≡ (−1)² = 1
+x⁸  = (x⁴)²  ≡ 1² = 1
+x⁹  = x⁸ · x ≡ 1 · x = x    ✓  Condition (1) holds</pre>
+ 
+<div class="pt"><b>Step 2 — Check condition (2) for q = 2</b></div>
+<p>Exponent: n / q = 2 / 2 = 1, so p<sup>n/q</sup> = 3¹ = 3. We need x³ − x modulo f.</p>
+<pre class="c">x³  = x² · x ≡ (−1) · x = −x
+x³ − x ≡ −x − x = −2x
+In 𝔽₃: −2 ≡ 1 (mod 3), so −2x ≡ x
+⇒ x³ − x ≡ x (mod f)</pre>
+<p>Now the gcd, using Euclid's algorithm:</p>
+<pre class="c">gcd(x² + 1, x)
+x² + 1 = x · x + 1      → remainder 1
+gcd(x, 1) = 1           ✓  Condition (2) holds</pre>
+<p><b>Why this is the right check:</b> the gcd is nontrivial only if f has a root in 𝔽₃. Evaluate f: f(0) = 1, f(1) = 2, f(2) = 5 ≡ 2. None of them is 0, so there is no linear factor.</p>
+ 
+<div class="pt"><b>Step 3 — Conclusion</b></div>
+<p>Both conditions hold, so <b>x² + 1 is irreducible over 𝔽₃</b>.</p>
+<p><b>Cross-check:</b> the squares in 𝔽₃ are 0² = 0, 1² = 1, 2² = 1, so the squares are {0, 1}. Since −1 = 2 is not a square, x² = −1 has no solution in 𝔽₃. This agrees with the root check above.</p>
 </div></div></div></div>
-
+ 
 <div class="pt rv" style="--i:2"><b>Why Rabin?</b> Eisenstein can be silent (x² + 1 has a₀ = 1). Rabin always decides over 𝔽<sub>p</sub>.</div>
 <div class="pt rv" style="--i:3"><b>Python:</b> <code>check_irreducible_Z</code> · <code>check_irreducible_Zp</code> · <code>rabin_test</code>, all using SymPy and modular exponentiation.</div>
-</div></section>
-
-<!-- 4. CHAIB A -->
-<section class="slide" data-id="chaib" data-prev="Précédent" data-next="Suivant"><div class="wrap">
-<span class="tag">Chaib Mohamed Abdelbasset · Français</span>
+</section>
+<section class="slide" data-id="nehari3" data-title="Irreducibility checker" data-section="Nehari Yahia" data-prev="Previous" data-next="Next">
+<div class="eyebrow">Nehari Yahia · English</div>
+<h2>Try it: irreducibility checker</h2>
+<p class="lead">Enter a polynomial of degree 2 or 3 over ℤ<sub>p</sub>. It is irreducible exactly when it has no root.</p>
+<div class="panel">
+<div class="row"><label>f(x) =</label>
+<input class="n" id="a3" type="number" value="1" aria-label="coefficient of x cubed"><span>x³ +</span>
+<input class="n" id="a2" type="number" value="0" aria-label="coefficient of x squared"><span>x² +</span>
+<input class="n" id="a1" type="number" value="1" aria-label="coefficient of x"><span>x +</span>
+<input class="n" id="a0" type="number" value="1" aria-label="constant term"></div>
+<div class="row"><label>modulo prime p =</label><input class="n" id="pp" type="number" value="2" aria-label="prime p"><button class="btn" id="chk">Check</button></div>
+<div class="res" id="out" aria-live="polite"></div>
+</div>
+<div class="acc" style="margin-top:14px"><button class="acc-h" data-more="Show the reason and the AES example" data-less="Hide"><b>Why “no root” means irreducible</b></button>
+<div class="acc-b"><div><div class="in">
+<p>In degree 2 or 3, any factorization contains a linear factor, and a linear factor gives a root. So no root means irreducible.</p>
+<pre class="c">In ℤ₂[x] / (x² + 1):
+(x + 1)² = x² + 2x + 1 ≡ x² + 1 ≡ 0
+x + 1 ≠ 0, but its square is 0 → no inverse → not a field</pre>
+<p>AES uses an irreducible modulus (x⁸ + x⁴ + x³ + x + 1), so every nonzero byte has an inverse.</p>
+</div></div></div></div>
+</section>
+<section class="slide" data-id="chaib" data-title="Éléments primitifs" data-section="Chaib Mohamed Abdelbasset" data-prev="Précédent" data-next="Suivant">
+<div class="eyebrow">Chaib Mohamed Abdelbasset · Français</div>
 <h2>Éléments primitifs de 𝔽<sub>q</sub>*</h2>
 <div class="cols">
 <div>
 <div class="pt rv" style="--i:0"><b>Définition.</b> g ∈ 𝔽<sub>q</sub>* est primitif si son ordre vaut q − 1, c’est-à-dire si ses puissances engendrent tout 𝔽<sub>q</sub>*.</div>
 <div class="acc rv" style="--i:1"><button class="acc-h" data-more="Voir l’exemple" data-less="Réduire"><b>Exemple</b> dans 𝔽₇*</button>
 <div class="acc-b"><div><div class="in">
-<code class="c">g = 3 :  3, 2, 6, 4, 5, 1   → ordre 6  ✓ primitif
-g = 2 :  2, 4, 1         → ordre 3  ✗ non primitif</code>
+<pre class="c">g = 3 :  3, 2, 6, 4, 5, 1   → ordre 6  ✓ primitif
+g = 2 :  2, 4, 1         → ordre 3  ✗ non primitif</pre>
 </div></div></div></div>
 </div>
-<div class="cvbox rv" style="--i:2"><canvas id="cv" width="400" height="400" aria-label="Cycle engendré par 3 dans F7"></canvas>
+<div class="cvbox card rv" style="--i:2"><canvas id="cv" width="400" height="400" aria-label="Cycle engendré par 3 dans F7"></canvas>
 <p class="cap">Cycle engendré par g = 3 dans 𝔽₇*</p></div>
-</div></div></section>
-
-<!-- 5. CHAIB B -->
-<section class="slide" data-id="chaib2" data-prev="Précédent" data-next="Suivant"><div class="wrap">
-<span class="tag">Chaib Mohamed Abdelbasset · Français</span>
+</div></section>
+<section class="slide" data-id="chaib2" data-title="Nombre et test" data-section="Chaib Mohamed Abdelbasset" data-prev="Précédent" data-next="Suivant">
+<div class="eyebrow">Chaib Mohamed Abdelbasset · Français</div>
 <h2>Nombre et test d’un élément primitif</h2>
-
+ 
 <div class="acc rv" style="--i:0"><button class="acc-h" data-more="Voir le théorème" data-less="Réduire"><b>Théorème</b> – nombre d’éléments primitifs : φ(q − 1)</button>
 <div class="acc-b"><div><div class="in">
 <p>𝔽<sub>q</sub>* est cyclique, donc il existe exactement φ(q − 1) éléments primitifs.</p>
-<code class="c">q = 7 :  φ(6) = 6 · ½ · ⅔ = 2
-Éléments primitifs : {3, 5}</code>
+<pre class="c">q = 7 :  φ(6) = 6 · ½ · ⅔ = 2
+Éléments primitifs : {3, 5}</pre>
 </div></div></div></div>
-
+ 
 <div class="acc rv" style="--i:1"><button class="acc-h" data-more="Voir l’algorithme" data-less="Réduire"><b>Test optimisé</b> – factoriser q − 1</button>
 <div class="acc-b"><div><div class="in">
 <p>g est primitif ssi g<sup>(q−1)/r</sup> ≠ 1 pour chaque facteur premier r de q − 1. Il suffit donc de quelques exponentiations, sans calculer toutes les puissances.</p>
-<code class="c">q = 7, q − 1 = 6, r ∈ {2, 3}
+<pre class="c">q = 7, q − 1 = 6, r ∈ {2, 3}
 g = 3 :  3³ = 6 ≠ 1 ✓,  3² = 2 ≠ 1 ✓  → primitif
-g = 2 :  2³ = 1      ✗                → non primitif</code>
+g = 2 :  2³ = 1      ✗                → non primitif</pre>
 <p><b>Coût :</b> O(p · ω(p−1) · log p), contre O(p²) pour la méthode naïve.</p>
 </div></div></div></div>
-</div></section>
-
-<!-- 6. CYBERSECURITY -->
-<section class="slide" data-id="security" data-prev="Previous / Précédent" data-next="Next / Suivant"><div class="wrap">
-<span class="tag">Cybersecurity relevance · Pertinence pour la cybersécurité</span>
-<h2>Why this matters</h2>
-<div class="bil">
-<div><h3>English</h3>
-<p><b>AES:</b> the modulus must be irreducible, otherwise bytes have no inverse.</p>
-<p><b>Diffie–Hellman:</b> the generator must be primitive and p large.</p></div>
-<div><h3>Français</h3>
-<p><b>Pohlig–Hellman :</b> si p − 1 n’a que de petits facteurs, le logarithme discret se casse vite. D’où p = 2q + 1.</p>
-<p><b>Générateur faible :</b> un ordre petit réduit l’espace des clés.</p></div>
-</div></div></section>
-
-<!-- 7. Q&A -->
-<section class="slide" data-id="qa" data-prev="Previous" data-next="Next"><div class="wrap">
-<span class="tag">Virtual examiner · Examinateur virtuel</span>
-<h2>Questions</h2>
-<div class="cards">
-<div class="card" tabindex="0" role="button"><div class="face front"><small>English</small>If f is irreducible mod p, is it irreducible over ℤ? Is the converse true?<span class="hint">Click to flip</span></div>
-<div class="face back"><small>Answer</small>The first part holds (when p does not divide the leading coefficient). The converse is false: x⁴ + 1 is irreducible over ℤ but reducible mod every prime.</div></div>
-
-<div class="card" tabindex="0" role="button"><div class="face front"><small>Français</small>Quelle condition caractérise un élément primitif de 𝔽<sub>p</sub>* ?<span class="hint">Cliquez pour retourner</span></div>
-<div class="face back"><small>Réponse</small>ord(g) = p − 1, soit g<sup>(p−1)/r</sup> ≠ 1 pour tout premier r | p − 1.</div></div>
-
-<div class="card" tabindex="0" role="button"><div class="face front"><small>Français</small>Quelle est la complexité de la recherche ?<span class="hint">Cliquez pour retourner</span></div>
-<div class="face back"><small>Réponse</small>Naïve : O(p²). Avec la factorisation de p − 1 : O(p · ω(p−1) · log p).</div></div>
-</div></div></section>
-
-<!-- 8. CYBERSECURITY IN PRACTICE -->
-<section class="slide" data-id="cyber" data-prev="Previous / Précédent" data-next="Next / Suivant"><div class="wrap">
-<span class="tag">Cybersecurity in practice · Cybersécurité en pratique</span>
+</section>
+<section class="slide" data-id="codeimg" data-title="Code & tools" data-section="Project" data-prev="Previous / Précédent" data-next="Next / Suivant"><div class="eyebrow">Code &amp; tools · Code et outils</div><h2>What we used to <span class="accent">build the project</span></h2>
+<div class="split"><div class="card rv" style="--i:0"><table><thead><tr><th>Tool · Outil</th><th>Role · Rôle</th></tr></thead><tbody><tr><td><strong>Python 3</strong></td><td>Project language · Langage du projet</td></tr><tr><td><strong>VS Code</strong></td><td>Write and run the script · Écrire et exécuter le script</td></tr><tr><td><strong>SymPy</strong></td><td>Polynomials, factorization, primality, totient · Polynômes, factorisation, primalité, indicatrice</td></tr><tr><td><strong>time</strong></td><td>Speed comparison: optimized vs brute force · Comparaison de vitesse</td></tr><tr><td><strong>HTML · CSS · JS</strong></td><td>These slides, with a Canvas animation · Ces diapositives, avec une animation Canvas</td></tr></tbody></table></div>
+<div class="card mock rv" style="--i:1"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>group9_project.py</span></div>
+<pre>check_irreducible_Z(f)       <span class="t-dim">irreducibility over</span> ℤ
+check_irreducible_Zp(f, p)  <span class="t-dim">irreducibility over</span> ℤ_p
+rabin_test(f, p)            <span class="t-dim">Rabin's test over</span> 𝔽_p
+find_primitive_elements(p)  <span class="t-dim">primitive elements of</span> 𝔽_p*
+ 
+<span class="p">$</span> pip install sympy
+<span class="p">$</span> python group9_project.py</pre></div></div></section>
+<section class="slide" data-id="cyber" data-title="Why we study this" data-section="Conclusion" data-prev="Previous / Précédent" data-next="Next / Suivant">
+<div class="eyebrow">Cybersecurity in practice · Cybersécurité en pratique</div>
 <h2>Why we study this</h2>
-<div class="bil">
-<div><h3>English</h3>
+<div class="grid grid-2 mt">
+<div class="card"><span class="badge info">English</span>
 <p><b>1. Modern cryptography is algebra.</b> AES works in a finite field, and Diffie–Hellman and ElGamal rely on group parameters chosen correctly.</p>
 <p><b>2. Weak parameters break real systems.</b> In 2015, the Logjam attack showed that 512-bit Diffie–Hellman groups could be broken in practice, forcing HTTPS connections onto those weak groups.</p>
 <p><b>3. What we verified here:</b> irreducibility builds the field, and a primitive generator avoids keys confined to a small subgroup.</p></div>
-<div><h3>Français</h3>
+<div class="card"><span class="badge info">Français</span>
 <p><b>1. La cryptographie moderne repose sur l’algèbre.</b> AES travaille dans un corps fini, et Diffie–Hellman et ElGamal reposent sur des paramètres de groupe bien choisis.</p>
 <p><b>2. Des paramètres faibles cassent de vrais systèmes.</b> En 2015, l’attaque Logjam a montré qu’un groupe Diffie–Hellman de 512 bits pouvait être cassé en pratique, en forçant les connexions HTTPS vers ces groupes faibles.</p>
 <p><b>3. Ce que nous avons vérifié :</b> l’irréductibilité construit le corps, et un générateur primitif évite des clés confinées à un petit sous-groupe.</p></div>
-</div></div></section>
-
-<!-- 9. LIVE QUIZ (AHASLIDES) -->
-<section class="slide" data-id="quiz" data-prev="Previous" data-next="End"><div class="wrap" style="height:100%;display:flex;flex-direction:column;">
-<span class="tag">Interactive Quiz · Quiz en direct</span>
-<h2>Test your knowledge · Testez vos connaissances</h2>
-<p class="sub" style="margin-bottom:10px;">Scan the QR code with your phone to join and answer (15s per question).</p>
-<div style="flex:1;min-height:460px;width:100%;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:rgba(0,0,0,.35);">
+</div></section>
+<section class="slide" data-id="summary" data-title="Key takeaways" data-section="Conclusion" data-prev="Previous" data-next="Next">
+<div class="eyebrow">Summary · Conclusion</div>
+<h2>Key <span class="accent">takeaways</span></h2><div class="grid grid-3 mt">
+<div class="card rv" style="--i:0"><div class="number">1</div><b> The backbone of finite fields.</b> Irreducible polynomials build fields 𝔽<sub>pⁿ</sub>, and primitive elements generate their multiplicative groups. Together they underpin AES and Diffie–Hellman.</div>
+<div class="card rv" style="--i:1"><div class="number">2</div><b> Choose the right test.</b> Eisenstein proves irreducibility when its conditions hold, but it cannot disprove it. Rabin’s test is complete over 𝔽<sub>p</sub>. For generators, test g<sup>(p−1)/r</sup> ≠ 1 instead of searching blindly.</div>
+<div class="card rv" style="--i:2"><div class="number">3</div><b> Algorithms make it practical.</b> Factoring p − 1 replaces brute force, about O(p²), with about O(p · ω(p−1) · log p) work. SymPy keeps the code short, and timing confirms the gap.</div>
+</div></section>
+<section class="slide big" data-id="challenge" data-title="Challenge" data-section="Challenge" data-prev="Previous" data-next="End"><div class="eyebrow">Challenge</div>
+<h2><span class="accent">Challenge</span></h2>
+<div class="aha">
   <iframe 
     src="https://presenter.ahaslides.com/casting/10920872/1795543009251-jtovwyco27" 
-    title="AhaSlides Live Quiz"
+    title="AhaSlides Challenge"
     style="width:100%;height:100%;border:none;display:block;"
     allow="fullscreen; autoplay; clipboard-write"
     allowfullscreen>
   </iframe>
 </div>
-</div></section>
-
+</section>
+</main>
+<nav class="footer" aria-label="Presentation navigation">
+<button id="btnPrev" class="fbtn">◀ <span class="lbl">Previous</span></button><span class="crumb" id="crumb"></span>
+<div class="progress" role="progressbar" aria-label="Progress"><span class="progress-bar" id="progressBar"></span></div>
+<span class="counter" id="counter"></span>
+<button id="btnNext" class="fbtn"><span class="lbl">Next</span> ▶</button>
+<button id="btnMenu" class="fbtn" title="Menu (M)">☰ <span class="lbl">Menu</span></button>
+<button id="btnFull" class="fbtn" title="Fullscreen (F)">⛶</button></nav>
 </div>
-<nav>
-<button class="nv" id="prev">‹ Previous</button>
-<div class="dots" id="dots"></div>
-<button class="nv" id="next">Next ›</button>
-</nav>
-</div>
-
+<div class="overlay" id="menu" role="dialog" aria-modal="true" aria-label="Slides menu"><div class="menu-panel"><div class="menu-head"><h3>Go to slide · Aller à</h3><button id="menuClose">✕</button></div><div class="menu-cols" id="menuCols"></div>
+<p class="menu-keys"><span class="kbd">←</span> <span class="kbd">→</span> navigate · <span class="kbd">M</span> menu · <span class="kbd">F</span> fullscreen · <span class="kbd">Esc</span> close</p></div></div>
 <script>
-let cur=0;
-const slides=[...document.querySelectorAll('.slide')];
-const dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next');
-slides.forEach(()=>{const d=document.createElement('span');d.className='dot';dots.appendChild(d)});
-function go(n){
-  cur=Math.max(0,Math.min(slides.length-1,n));
-  slides.forEach((s,i)=>{s.classList.toggle('on',i===cur);if(i===cur)s.scrollTop=0});
-  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
-  prev.disabled=cur===0;next.disabled=cur===slides.length-1;
-  prev.textContent='‹ '+slides[cur].dataset.prev;
-  next.textContent=slides[cur].dataset.next+' ›';
-  if(slides[cur].dataset.id==='chaib'&&window.__reset)window.__reset();
-}
-prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
-
-/* Accordions */
-document.addEventListener('click',e=>{
-  const h=e.target.closest('.acc-h');if(!h)return;
-  const a=h.parentElement;a.classList.toggle('open');h.setAttribute('aria-expanded',a.classList.contains('open'));
-});
-
-/* Flashcards */
-document.querySelectorAll('.card').forEach(c=>{
-  c.onclick=()=>c.classList.toggle('flip');
-  c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.toggle('flip')}};
-});
-
+let cur=0;const $=s=>document.querySelector(s),slides=[...document.querySelectorAll('.slide')];
+const bp=$('#btnPrev'),bn=$('#btnNext');
+function go(n){cur=Math.max(0,Math.min(slides.length-1,n));
+ slides.forEach((s,i)=>{s.classList.toggle('active',i===cur);if(i===cur)s.scrollTop=0});
+ const d=slides[cur].dataset;bp.disabled=!cur;bn.disabled=cur===slides.length-1;
+ bp.querySelector('.lbl').textContent=d.prev;bn.querySelector('.lbl').textContent=d.next;
+ $('#crumb').textContent=d.section+' · '+d.title;$('#counter').textContent=(cur+1)+' / '+slides.length;
+ $('#progressBar').style.width=((cur+1)/slides.length*100)+'%';
+ document.querySelectorAll('.menu-item').forEach((b,i)=>b.classList.toggle('current',i===cur));
+ if(d.id==='chaib'&&window.__reset)window.__reset();}
+bp.onclick=()=>go(cur-1);bn.onclick=()=>go(cur+1);
+const menu=$('#menu'),cols=$('#menuCols'),groups={};
+slides.forEach((s,i)=>{(groups[s.dataset.section]=groups[s.dataset.section]||[]).push(i)});
+Object.entries(groups).forEach(([k,v])=>{const g=document.createElement('div');g.className='menu-group';g.innerHTML='<h4>'+k+'</h4>';
+ v.forEach(i=>{const b=document.createElement('button');b.className='menu-item';b.innerHTML='<span class="n">'+String(i+1).padStart(2,'0')+'</span>'+slides[i].dataset.title;b.onclick=()=>{menu.classList.remove('open');go(i)};g.appendChild(b)});cols.appendChild(g)});
+const toggleMenu=f=>menu.classList.toggle('open',f);
+$('#btnMenu').onclick=()=>toggleMenu();$('#menuClose').onclick=()=>toggleMenu(false);
+menu.onclick=e=>{if(e.target===menu)toggleMenu(false)};
+const fs=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+$('#btnFull').onclick=fs;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(+t.dataset.go);
+ const h=e.target.closest('.acc-h');if(h){const a=h.parentElement;a.classList.toggle('open');h.setAttribute('aria-expanded',a.classList.contains('open'))}});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);
+ else if(e.key==='m'||e.key==='M')toggleMenu();else if(e.key==='f'||e.key==='F')fs();else if(e.key==='Escape')toggleMenu(false)});
+ 
+/* Irreducibility checker (degree 2 or 3 over Z_p) */
+(()=>{
+  const $=id=>document.getElementById(id),out=$('out');
+  function evalAt(c,x,p){let v=0;for(const k of c)v=(v*x+k)%p;return v}
+  function check(){
+    const p=parseInt($('pp').value,10);
+    if(!(p>=2)){out.innerHTML='<span class="bad">p must be a prime ≥ 2.</span>';return}
+    const c=[$('a3'),$('a2'),$('a1'),$('a0')].map(i=>{const v=parseInt(i.value,10)||0;return((v%p)+p)%p});
+    const first=c.findIndex(v=>v!==0);
+    if(first<0){out.innerHTML='<span class="bad">The zero polynomial is not considered.</span>';return}
+    const deg=3-first;
+    if(deg<1){out.innerHTML='<span class="bad">A constant polynomial is not irreducible by definition.</span>';return}
+    if(deg>=4){out.innerHTML='Degree 4 or more: the root test is inconclusive. Use rabin_test in Python.';return}
+    const poly=c.slice(first),roots=[];
+    for(let x=0;x<p;x++)if(evalAt(poly,x,p)===0)roots.push(x);
+    out.innerHTML=roots.length===0
+      ?'<span class="ok">Irreducible over ℤ<sub>'+p+'</sub>: no root in ℤ<sub>'+p+'</sub>.</span>'
+      :'<span class="bad">Reducible over ℤ<sub>'+p+'</sub>: roots '+roots.join(', ')+'.</span>';
+  }
+  $('chk').onclick=check;
+  ['a3','a2','a1','a0','pp'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')check()}));
+  check();
+})();
+ 
 /* Canvas: cyclic group generated by g = 3 in F7* */
 (()=>{
   const cv=document.getElementById('cv'),x=cv.getContext('2d'),C=200,R=145,P=7,G=3;
@@ -277,7 +1239,7 @@ document.querySelectorAll('.card').forEach(c=>{
     x.clearRect(0,0,400,400);
     const vis=s+(s<6&&t>.9?1:0);
     for(let e=1;e<=6;e++){const[px,py]=pos(e);x.beginPath();x.arc(px,py,19,0,7);x.strokeStyle='rgba(255,255,255,.2)';x.lineWidth=1.5;x.stroke();}
-    x.save();x.shadowColor='#22d3ee';x.shadowBlur=14;x.strokeStyle='#22d3ee';x.lineWidth=3;x.lineCap='round';
+    x.save();x.shadowColor='#38d8d1';x.shadowBlur=14;x.strokeStyle='#38d8d1';x.lineWidth=3;x.lineCap='round';
     for(let i=0;i<Math.min(s+1,6);i++){
       const[a,b]=pos(seq[i]),[c,d]=pos(seq[i+1]),f=i<s?1:t;
       x.beginPath();x.moveTo(a,b);x.lineTo(a+(c-a)*f,b+(d-b)*f);x.stroke();
@@ -285,15 +1247,15 @@ document.querySelectorAll('.card').forEach(c=>{
     x.restore();
     for(let i=0;i<=vis&&i<6;i++){
       const[px,py]=pos(seq[i]);
-      x.save();x.shadowColor=i===0?'#fbbf24':'#8b5cf6';x.shadowBlur=18;
-      x.beginPath();x.arc(px,py,19,0,7);x.fillStyle=i===0?'#fbbf24':'#8b5cf6';x.fill();x.restore();
-      x.fillStyle=i===0?'#1b1147':'#fff';x.font='600 16px Poppins,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(seq[i],px,py+1);
+      x.save();x.shadowColor=i===0?'#ffb86b':'#6ea8fe';x.shadowBlur=18;
+      x.beginPath();x.arc(px,py,19,0,7);x.fillStyle=i===0?'#ffb86b':'#6ea8fe';x.fill();x.restore();
+      x.fillStyle=i===0?'#07111f':'#fff';x.font='600 16px Inter,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(seq[i],px,py+1);
     }
-    for(let e=1;e<=6;e++){if(!seq.slice(0,Math.min(vis+1,6)).includes(e)){const[px,py]=pos(e);x.fillStyle='rgba(255,255,255,.4)';x.font='600 16px Poppins,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e,px,py+1)}}
-    x.fillStyle='#eef0ff';x.textAlign='center';x.textBaseline='middle';
-    x.font='italic 26px "Times New Roman",serif';
+    for(let e=1;e<=6;e++){if(!seq.slice(0,Math.min(vis+1,6)).includes(e)){const[px,py]=pos(e);x.fillStyle='rgba(255,255,255,.4)';x.font='600 16px Inter,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e,px,py+1)}}
+    x.fillStyle='#edf5ff';x.textAlign='center';x.textBaseline='middle';
+    x.font='italic 26px Georgia,serif';
     x.fillText('3'+sup[vis]+' ≡ '+seq[vis]+' (mod 7)',C,C-8);
-    x.font='300 13px Poppins,sans-serif';x.fillStyle='#a9b0d6';
+    x.font='300 13px Inter,system-ui,sans-serif';x.fillStyle='#9eb2c9';
     x.fillText(vis===6?'retour à 1 : ordre 6 = q − 1':'étape '+vis+' sur 6',C,C+22);
   }
   function frame(now){
@@ -307,7 +1269,7 @@ document.querySelectorAll('.card').forEach(c=>{
   }
   requestAnimationFrame(frame);
 })();
-
+ 
 go(0);
 </script>
 </body>
