@@ -45,9 +45,11 @@ body {
 /* Layout */
  
 .deck {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   display: grid;
-  grid-template-rows: 1fr 60px;
+  grid-template-rows: minmax(0, 1fr) 60px;
 }
  
 .slides {
@@ -56,7 +58,7 @@ body {
  
 .slide {
   display: none;
-  height: calc(100vh - 60px);
+  height: 100%;
   padding: clamp(30px, 6vw, 80px) clamp(22px, 8vw, 125px);
   overflow-y: auto;
 }
