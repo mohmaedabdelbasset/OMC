@@ -22,7 +22,7 @@
   --shadow: 0 20px 55px rgba(0, 0, 0, 0.28);
 }
  
-* {
+- {
   box-sizing: border-box;
 }
  
@@ -1146,12 +1146,12 @@ find_primitive_elements(p)  <span class="t-dim">primitive elements of</span> �
 <p><b>2. Des paramètres faibles cassent de vrais systèmes.</b> En 2015, l’attaque Logjam a montré qu’un groupe Diffie–Hellman de 512 bits pouvait être cassé en pratique, en forçant les connexions HTTPS vers ces groupes faibles.</p>
 <p><b>3. Ce que nous avons vérifié :</b> l’irréductibilité construit le corps, et un générateur primitif évite des clés confinées à un petit sous-groupe.</p></div>
 </div></section>
-<section class="slide" data-id="summary" data-title="Key takeaways" data-section="Conclusion" data-prev="Previous" data-next="Next">
-<div class="eyebrow">Summary · Conclusion</div>
-<h2>Key <span class="accent">takeaways</span></h2><div class="grid grid-3 mt">
-<div class="card rv" style="--i:0"><div class="number">1</div><b> The backbone of finite fields.</b> Irreducible polynomials build fields 𝔽<sub>pⁿ</sub>, and primitive elements generate their multiplicative groups. Together they underpin AES and Diffie–Hellman.</div>
-<div class="card rv" style="--i:1"><div class="number">2</div><b> Choose the right test.</b> Eisenstein proves irreducibility when its conditions hold, but it cannot disprove it. Rabin’s test is complete over 𝔽<sub>p</sub>. For generators, test g<sup>(p−1)/r</sup> ≠ 1 instead of searching blindly.</div>
-<div class="card rv" style="--i:2"><div class="number">3</div><b> Algorithms make it practical.</b> Factoring p − 1 replaces brute force, about O(p²), with about O(p · ω(p−1) · log p) work. SymPy keeps the code short, and timing confirms the gap.</div>
+<section class="slide" data-id="summary" data-title="Points clés" data-section="Conclusion" data-prev="Précédent" data-next="Suivant">
+<div class="eyebrow">Résumé · Conclusion</div>
+<h2>Points <span class="accent">clés</span></h2><div class="grid grid-3 mt">
+<div class="card rv" style="--i:0"><div class="number">1</div><b> Le pilier des corps finis.</b> Les polynômes irréductibles construisent les corps 𝔽<sub>pⁿ</sub>, et les éléments primitifs engendrent leurs groupes multiplicatifs. Ensemble, ils fondent AES et Diffie–Hellman.</div>
+<div class="card rv" style="--i:1"><div class="number">2</div><b> Choisir le bon test.</b> Eisenstein prouve l’irréductibilité lorsque ses conditions sont réunies, mais ne peut pas l’infirmer. Le test de Rabin est complet sur 𝔽<sub>p</sub>. Pour les générateurs, tester g<sup>(p−1)/r</sup> ≠ 1 remplace une recherche aveugle.</div>
+<div class="card rv" style="--i:2"><div class="number">3</div><b> Les algorithmes rendent le calcul pratique.</b> Factoriser p − 1 remplace la force brute, en O(p²), par une complexité d’environ O(p · ω(p−1) · log p). SymPy garde le code concis, et les mesures de temps confirment l’écart.</div>
 </div></section>
 <section class="slide big" data-id="challenge" data-title="Challenge" data-section="Challenge" data-prev="Previous" data-next="End"><div class="eyebrow">Challenge</div>
 <h2><span class="accent">Challenge</span></h2>
